@@ -1,0 +1,234 @@
+/* =========================
+   Root Variables
+========================= */
+:root {
+    --neon-blue: #38bdf8;
+    --neon-pink: #ec4899;
+    --neon-purple: #8b5cf6;
+    --dark-bg: #020617;
+    --card-bg: #020617;
+    --border-glow: rgba(56,189,248,0.7);
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   Page Background
+========================= */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #020617, #000),
+        linear-gradient(135deg, #020617, #020617);
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+/* =========================
+   Main Card
+========================= */
+.container {
+    width: 450px;
+    background: var(--card-bg);
+    padding: 35px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-glow);
+    box-shadow:
+        0 0 20px var(--border-glow),
+        inset 0 0 10px rgba(56,189,248,0.2);
+    position: relative;
+}
+
+/* Neon Border Animation */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+    padding: 2px;
+    background: linear-gradient(
+        45deg,
+        var(--neon-blue),
+        var(--neon-pink),
+        var(--neon-purple)
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* =========================
+   Title
+========================= */
+h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 18px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    letter-spacing: 1px;
+}
+
+/* =========================
+   Accessibility Bar
+========================= */
+.accessibility {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.accessibility button {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.accessibility button:hover {
+    background: var(--neon-blue);
+    color: black;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* =========================
+   Labels
+========================= */
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* =========================
+   Inputs
+========================= */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+    background: #020617;
+    color: white;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 8px var(--neon-pink);
+}
+
+/* =========================
+   Buttons
+========================= */
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.buttons button {
+    flex: 1;
+    background: linear-gradient(
+        135deg,
+        var(--neon-blue),
+        var(--neon-pink)
+    );
+    border: none;
+    color: black;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/* =========================
+   Output Boxes
+========================= */
+p {
+    margin-top: 20px;
+    color: var(--neon-purple);
+    font-weight: 600;
+}
+
+.output {
+    background: #020617;
+    border: 1px solid var(--neon-purple);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 6px;
+    min-height: 40px;
+    font-family: Consolas, monospace;
+    color: #f8fafc;
+    box-shadow: inset 0 0 8px rgba(139,92,246,0.3);
+}
+
+/* =========================
+   Error
+========================= */
+.error {
+    margin-top: 12px;
+    text-align: center;
+    color: #f43f5e;
+    font-weight: bold;
+}
+
+/* =========================
+   Dark Mode (Extra Dark)
+========================= */
+body.dark {
+    background: black;
+}
+
+/* =========================
+   High Contrast
+========================= */
+body.contrast {
+    background: white;
+    color: black;
+}
+
+body.contrast .container {
+    background: white;
+    border: 3px solid black;
+    box-shadow: none;
+}
+
+body.contrast input,
+body.contrast .output {
+    background: rgb(246, 246, 246);
+    color: black;
+    border: 2px solid black;
+}
+
+body.contrast button {
+    background: black;
+    color: yellow;
+}

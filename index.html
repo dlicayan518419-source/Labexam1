@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Identity Cipher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Student Identity Cipher</h1>
+
+       <div class="accessibility">
+        <button onclick="toggleDark()">🌙 Dark Mode</button>
+        <button onclick="toggleContrast()">🔆 Light Mode</button>
+        <button onclick="increaseFont()">🔍 A+</button>
+        <button onclick="decreaseFont()">🔎 A-</button>
+    </div>
+
+    <label>👤 Full Name:</label>
+    <input type="text" id="fullname">
+
+    <label>🎓 Year Level:</label>
+    <input type="number" id="year">
+
+    <label>📘 Course:</label>
+    <input type="text" id="course">
+
+    <label>🔑 Key (1–25):</label>
+    <input type="number" id="key">
+
+    <div class="buttons">
+        <button onclick="encrypt()">🔐 Encrypt</button>
+        <button onclick="decrypt()">🔓 Decrypt</button>
+    </div>
+
+    <p><strong>📄 Combined Plaintext:</strong></p>
+    <div class="output" id="plaintext"></div>
+
+    <p><strong>🔐 Result:</strong></p>
+    <div class="output" id="result"></div>
+
+    <p class="error" id="error"></p>
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
